@@ -1,0 +1,13 @@
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        image: [macos-26, macos-26-intel, macos-15, macos-14]
+    runs-on: ${{ matrix.image }}
+    steps:
+      - run: brew install fastfetch
+      - run: fastfetch
